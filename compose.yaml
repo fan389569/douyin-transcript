@@ -1,0 +1,13 @@
+services:
+  web:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: ["transcript-data:/data"]
+    environment:
+      APP_PASSWORD: ${APP_PASSWORD:?Set APP_PASSWORD in .env}
+      REVIEW_URL: ${REVIEW_URL:-}
+      REVIEW_MODEL: ${REVIEW_MODEL:-}
+      REVIEW_KEY: ${REVIEW_KEY:-}
+    restart: unless-stopped
+volumes:
+  transcript-data:
